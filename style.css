@@ -1,0 +1,221 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  color: #444;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  position: relative;
+  padding: 50px;
+}
+
+h1 {
+  color: #6c5ce7;
+  font-size: 6rem; /* Slightly smaller if the name is longer */
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: -2px; /* Gives it a modern, "tech" look */
+  margin-bottom: -5px;
+  margin-top: 20px;
+  opacity: 0.9; /* More visible than the previous version */
+}
+
+.container {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  width: 400px;
+  max-width: 95%;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+form {
+  display: flex;
+  border-bottom: 2px solid #f5f5f5;
+}
+
+.input {
+  border: none;
+  color: #444;
+  font-size: 1.2rem;
+  padding: 1rem 1.5rem;
+  flex: 1;
+  outline: none;
+}
+
+.add-btn {
+  background-color: #6c5ce7;
+  color: white;
+  border: none;
+  padding: 0 1.5rem;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.add-btn:hover {
+  background-color: #a29bfe;
+}
+
+.todos {
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+}
+
+.todos li {
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  font-size: 1.2rem;
+  transition: background 0.2s;
+}
+
+.todos li:hover {
+  background-color: #fafafa;
+}
+
+.todo-text {
+  cursor: pointer;
+  flex: 1;
+}
+
+.todo-text.completed {
+  color: #d2d2d2;
+  text-decoration: line-through;
+}
+
+.delete-btn {
+  background-color: #ff7675;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+li:hover .delete-btn {
+  opacity: 1;
+}
+
+.delete-btn:hover {
+  background-color: #d63031;
+}
+
+small {
+  color: #7f8c8d;
+  margin-top: 2rem;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.datetime {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  text-align: right;
+  color: #6c5ce7;
+  font-weight: 400;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 10px 15px;
+  border-radius: 8px;
+  backdrop-filter: blur(5px); /* Adds a subtle glass effect */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Add variables at the top of style.css */
+:root {
+  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --text-color: #444;
+  --container-bg: #fff;
+  --input-bg: #fff;
+  --todo-border: #f0f0f0;
+  --small-text: #7f8c8d;
+}
+
+[data-theme="dark"] {
+  --bg-gradient: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
+  --text-color: #ecf0f1;
+  --container-bg: #1e272e;
+  --input-bg: #2f3640;
+  --todo-border: #3d464d;
+  --small-text: #bdc3c7;
+}
+
+/* Update your existing styles to use these variables */
+body {
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  transition:
+    background 0.3s,
+    color 0.3s; /* Smooth transition */
+}
+
+.container {
+  background-color: var(--container-bg);
+}
+
+.input {
+  background-color: var(--input-bg);
+  color: var(--text-color);
+}
+
+.todos li {
+  border-top: 1px solid var(--todo-border);
+  color: var(--text-color);
+}
+
+small {
+  color: var(--small-text);
+}
+
+/* Styling for the new toggle button */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  left: 20px; /* Opposite side of the clock */
+  background: #6c5ce7;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+.footer-credit {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--small-text);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+.footer-credit:hover {
+  color: #6c5ce7;
+  opacity: 1;
+  transition: all 0.3s ease;
+  cursor: default;
+}
